@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Coach</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f0f0f;
+      color: white;
+      text-align: center;
+      margin: 0;
+    }
+
+    header {
+      background: black;
+      padding: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .card {
+      background: #1c1c1c;
+      margin: 15px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      background: #00c853;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px;
+      width: 80%;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🏋️ Smart Coach AI</header>
+
+<div class="card">
+  <h3>Bench Press</h3>
+
+  <p id="weight">Current Weight: 80 kg</p>
+
+  <input id="reps" type="number" placeholder="Reps">
+  <input id="rpe" type="number" placeholder="RPE (1-10)">
+
+  <br>
+
+  <button onclick="update()">Update AI</button>
+
+  <p id="feedback"></p>
+</div>
+
+<script>
+  let weight = 80;
+
+  function update() {
+    let reps = parseInt(document.getElementById("reps").value);
+    let rpe = parseInt(document.getElementById("rpe").value);
+
+    if (reps >= 10 && rpe <= 7) {
+      weight *= 1.05;
+      document.getElementById("feedback").innerHTML = "💪 Strong progress! Increasing weight";
+    } 
+    else if (rpe >= 9) {
+      weight *= 0.9;
+      document.getElementById("feedback").innerHTML = "🛑 Fatigue high! Reducing load";
+    } 
+    else {
+      document.getElementById("feedback").innerHTML = "⚡ Keep going steady";
+    }
+
+    document.getElementById("weight").innerHTML =
+      "Current Weight: " + weight.toFixed(1) + " kg";
+  }
+</script>
+
+</body>
+</html>
